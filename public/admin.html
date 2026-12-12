@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | DriveEase</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style Sheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-glass">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fa-solid fa-car-side text-primary me-2 fs-3"></i>
+                <span class="fw-bold tracking-tight">Drive<span class="text-primary">Ease</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarText">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="vehicles.html">Available Vehicles</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="badge bg-primary text-white px-3 py-2 rounded-pill fw-semibold">
+                        <i class="fa-solid fa-user-shield me-1"></i> <span id="adminDisplayName">Administrator</span>
+                    </span>
+                    <button class="btn btn-outline-secondary btn-sm rounded-pill" id="logoutBtn">
+                        <i class="fa-solid fa-right-from-bracket me-1"></i> Logout
+                    </button>
+                    <!-- Dark Mode Toggle Button -->
+                    <button class="btn btn-icon-mode" id="themeToggler" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon text-secondary fs-5" id="themeIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="container py-5">
+        
+        <!-- Welcome Banner -->
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-5 gap-3">
+            <div>
+                <h1 class="font-outfit fw-bold display-5 mb-1">Admin Dashboard</h1>
+                <p class="text-muted mb-0">Control fleet operations, review returns, and track business statistics</p>
+            </div>
+            <div>
+                <button class="btn btn-primary px-4 py-2.5 rounded-pill fw-semibold btn-sm shadow-sm" data-bs-toggle="modal" data-bs-target="#addVehicleModal">
+                    <i class="fa-solid fa-plus me-1"></i> Add New Vehicle
+                </button>
+            </div>
+        </div>
+
+        <!-- Metric KPI Cards Row -->
+        <div class="row g-4 mb-5">
+            <!-- Total Vehicles -->
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <a href="#adminHub" class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-kpi dashboard-kpi" data-dashboard-tab="fleet-tab" aria-label="View all vehicles">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-muted text-xs font-outfit uppercase fw-bold tracking-wider">Vehicles</span>
+                        <div class="kpi-icon bg-primary-light text-primary rounded-3"><i class="fa-solid fa-car-rear"></i></div>
+                    </div>
+                    <h3 class="fw-extrabold font-outfit mb-1" id="statTotalVehicles">0</h3>
+                    <span class="text-muted small">Registered in database</span>
+                </a>
+            </div>
+            <!-- Available Vehicles -->
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <a href="#adminHub" class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-kpi dashboard-kpi" data-dashboard-tab="fleet-tab" data-vehicle-status="Available" aria-label="View available vehicles">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-muted text-xs font-outfit uppercase fw-bold tracking-wider">Available</span>
+                        <div class="kpi-icon bg-success-light text-success rounded-3"><i class="fa-solid fa-circle-check"></i></div>
+                    </div>
+                    <h3 class="fw-extrabold font-outfit mb-1 text-success" id="statAvailableVehicles">0</h3>
+                    <span class="text-muted small">Ready for rental</span>
+                </a>
+            </div>
+            <!-- Rented Vehicles -->
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <a href="#adminHub" class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-kpi dashboard-kpi" data-dashboard-tab="active-rentals-tab" aria-label="View active rentals">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-muted text-xs font-outfit uppercase fw-bold tracking-wider">Active Rent</span>
+                        <div class="kpi-icon bg-warning-light text-warning rounded-3"><i class="fa-solid fa-key"></i></div>
+                    </div>
+                    <h3 class="fw-extrabold font-outfit mb-1 text-warning" id="statRentedVehicles">0</h3>
+                    <span class="text-muted small">Out on the road</span>
+                </a>
+            </div>
+            <!-- Total Customers -->
+            <div class="col-xl-2 col-md-4 col-sm-6">
+                <a href="#adminHub" class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-kpi dashboard-kpi" data-dashboard-tab="customers-tab" aria-label="View customers">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-muted text-xs font-outfit uppercase fw-bold tracking-wider">Customers</span>
+                        <div class="kpi-icon bg-info-light text-info rounded-3"><i class="fa-solid fa-users"></i></div>
+                    </div>
+                    <h3 class="fw-extrabold font-outfit mb-1" id="statTotalCustomers">0</h3>
+                    <span class="text-muted small">Unique accounts</span>
+                </a>
+            </div>
+            <!-- Total Revenue -->
+            <div class="col-xl-4 col-md-8 col-sm-12">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100 bg-primary text-white">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-white opacity-75 text-xs font-outfit uppercase fw-bold tracking-wider">Total Revenue</span>
+                        <div class="kpi-icon bg-white text-primary rounded-3"><i class="fa-solid fa-wallet"></i></div>
+                    </div>
+                    <h2 class="fw-extrabold font-outfit mb-1 text-white">&#8377;<span id="statTotalRevenue">0.00</span></h2>
+                    <span class="text-white opacity-75 small">Accumulated bookings sum</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Dashboard Row -->
+        <div class="row g-4 mb-5">
+            <!-- Line Chart (Monthly Revenue) -->
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                    <h5 class="fw-bold font-outfit mb-4">Monthly Revenue Trend (&#8377;)</h5>
+                    <div style="position: relative; height: 300px;">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            <!-- Pie Chart (Vehicle Category Ratios) -->
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+                    <h5 class="fw-bold font-outfit mb-4">Fleet Ratios</h5>
+                    <div style="position: relative; height: 300px; display: flex; align-items: center; justify-content: center;">
+                        <canvas id="typeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Administration Hub / Tab controls -->
+        <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-5" id="adminHub">
+            
+            <!-- Tabs Menu -->
+            <div class="bg-light-section p-2 border-bottom">
+                <ul class="nav nav-pills nav-fill flex-column flex-sm-row gap-2" id="adminTab" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active rounded-pill fw-semibold btn-sm py-2" id="fleet-tab" data-bs-toggle="tab" data-bs-target="#fleet-pane" type="button" role="tab" aria-controls="fleet-pane" aria-selected="true">
+                            <i class="fa-solid fa-car me-1"></i> Fleet Management
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill fw-semibold btn-sm py-2" id="active-rentals-tab" data-bs-toggle="tab" data-bs-target="#active-rentals-pane" type="button" role="tab" aria-controls="active-rentals-pane" aria-selected="false">
+                            <i class="fa-solid fa-key me-1"></i> Active Rentals & Returns
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill fw-semibold btn-sm py-2" id="history-tab" data-bs-toggle="tab" data-bs-target="#history-pane" type="button" role="tab" aria-controls="history-pane" aria-selected="false">
+                            <i class="fa-solid fa-clock-rotate-left me-1"></i> Rental History Ledger
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill fw-semibold btn-sm py-2" id="customers-tab" data-bs-toggle="tab" data-bs-target="#customers-pane" type="button" role="tab" aria-controls="customers-pane" aria-selected="false">
+                            <i class="fa-solid fa-users me-1"></i> Customers
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link rounded-pill fw-semibold btn-sm py-2" id="messages-tab" data-bs-toggle="tab" data-bs-target="#messages-pane" type="button" role="tab" aria-controls="messages-pane" aria-selected="false">
+                            <i class="fa-solid fa-envelope me-1"></i> Messages
+                            <span class="badge bg-danger rounded-pill ms-1 d-none" id="unreadMessagesBadge">0</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Tabs Content -->
+            <div class="card-body p-4">
+                <div class="tab-content" id="adminTabContent">
+                    
+                    <!-- TAB 1: FLEET MANAGEMENT -->
+                    <div class="tab-pane fade show active" id="fleet-pane" role="tabpanel" aria-labelledby="fleet-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <h5 class="fw-bold font-outfit mb-0">Vehicle Registry Inventory</h5>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <select class="form-select form-select-sm w-auto" id="filterInventoryStatus" aria-label="Filter vehicles by status">
+                                    <option value="">All statuses</option>
+                                    <option value="Available">Available</option>
+                                    <option value="Not Available">Rented</option>
+                                    <option value="Paused">Bookings Paused</option>
+                                </select>
+                                <input type="text" class="form-control form-control-sm w-auto" id="searchInventory" placeholder="Quick find vehicle...">
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="inventoryTable">
+                                <thead class="table-light text-muted small">
+                                    <tr>
+                                        <th>Vehicle ID</th>
+                                        <th>Details</th>
+                                        <th>Class</th>
+                                        <th>Specs</th>
+                                        <th>Rent/Day</th>
+                                        <th>Availability</th>
+                                        <th>Booking Access</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventoryList">
+                                    <!-- Dynamic rows from database -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: ACTIVE RENTALS -->
+                    <div class="tab-pane fade" id="active-rentals-pane" role="tabpanel" aria-labelledby="active-rentals-tab">
+                        <h5 class="fw-bold font-outfit mb-4">Out on Rent</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light text-muted small">
+                                    <tr>
+                                        <th>Rental ID</th>
+                                        <th>Customer</th>
+                                        <th>Vehicle</th>
+                                        <th>Rental Period</th>
+                                        <th>Price Paid</th>
+                                        <th class="text-end">Return Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="activeRentalsList">
+                                    <!-- Dynamic rows of Rented items -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: RENTAL HISTORY LEDGER -->
+                    <div class="tab-pane fade" id="history-pane" role="tabpanel" aria-labelledby="history-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <h5 class="fw-bold font-outfit mb-0">Entire Rental Log</h5>
+                            <div class="d-flex gap-2">
+                                <input type="text" class="form-control form-control-sm w-auto" id="searchHistory" placeholder="Search Customer/Vehicle...">
+                                <select class="form-select form-select-sm w-auto" id="filterHistoryStatus">
+                                    <option value="">All Statuses</option>
+                                    <option value="Rented">Active (Rented)</option>
+                                    <option value="Returned">Closed (Returned)</option>
+                                    <option value="Payment Pending">Payment Pending</option>
+                                    <option value="Payment Cancelled">Payment Cancelled</option>
+                                    <option value="Payment Failed">Payment Failed</option>
+                                    <option value="Payment Expired">Payment Expired</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light text-muted text-xs">
+                                    <tr>
+                                        <th>Ref ID</th>
+                                        <th>Customer Details</th>
+                                        <th>Vehicle Model</th>
+                                        <th>Pickup</th>
+                                        <th>Return</th>
+                                        <th>Days</th>
+                                        <th>Revenue</th>
+                                        <th>Booking Status</th>
+                                        <th>Payment</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="historyList">
+                                    <!-- Dynamic records of rentals -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: CUSTOMERS -->
+                    <div class="tab-pane fade" id="customers-pane" role="tabpanel" aria-labelledby="customers-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <h5 class="fw-bold font-outfit mb-0">Customer Directory</h5>
+                            <input type="search" class="form-control form-control-sm w-auto" id="searchCustomers" placeholder="Search name, phone, or email...">
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light text-muted text-xs">
+                                    <tr>
+                                        <th>Customer ID</th>
+                                        <th>Name</th>
+                                        <th>Phone</th>
+                                        <th>Email</th>
+                                        <th>Rentals</th>
+                                        <th>Latest Pickup</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="customersList">
+                                    <!-- Dynamic customer records -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: CUSTOMER MESSAGES -->
+                    <div class="tab-pane fade" id="messages-pane" role="tabpanel" aria-labelledby="messages-tab">
+                        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+                            <h5 class="fw-bold font-outfit mb-0">Customer Inquiries</h5>
+                            <span class="text-muted text-xs">Messages submitted from the website contact form</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-light text-muted text-xs">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Sender</th>
+                                        <th>Subject & Message</th>
+                                        <th>Received</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messagesList">
+                                    <!-- Dynamic contact messages -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MODAL: ADD VEHICLE -->
+    <div class="modal fade" id="addVehicleModal" tabindex="-1" aria-labelledby="addVehicleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-2xl">
+                <div class="modal-header bg-primary text-white border-0 py-3">
+                    <h5 class="modal-title font-outfit fw-bold" id="addVehicleModalLabel">Add New Vehicle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="addVehicleForm" enctype="multipart/form-data">
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Vehicle ID (Unique)</label>
+                                <input type="text" class="form-control" name="vehicle_id" placeholder="e.g. CAR102" required>
+                            </div>
+                            <div class="col-md-8">
+                                <label class="form-label text-sm fw-medium">Vehicle Name</label>
+                                <input type="text" class="form-control" name="name" placeholder="e.g. Honda Civic" required>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Type</label>
+                                <select class="form-select" name="type" required>
+                                    <option value="Car">Car</option>
+                                    <option value="Bike">Bike</option>
+                                    <option value="Scooter">Scooter</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Brand</label>
+                                <input type="text" class="form-control" name="brand" placeholder="e.g. Honda" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Model Year</label>
+                                <input type="text" class="form-control" name="model" placeholder="e.g. 2024" required>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Fuel Type</label>
+                                <select class="form-select" name="fuel_type">
+                                    <option value="Petrol">Petrol</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="Electric">Electric</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Seating Capacity</label>
+                                <input type="number" class="form-control" name="seats" min="1" value="4">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Transmission</label>
+                                <select class="form-select" name="transmission">
+                                    <option value="Automatic">Automatic</option>
+                                    <option value="Manual">Manual</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-sm fw-medium">Approx. Mileage / Range</label>
+                                <input type="text" class="form-control" name="mileage_range" placeholder="e.g. 20 km/l or 400 km/charge">
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <label class="form-label text-sm fw-medium">Rental Price per Day (&#8377;)</label>
+                                <input type="number" step="0.01" min="1" class="form-control" name="rent_per_day" placeholder="1500.00" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-sm fw-medium">Vehicle Image File</label>
+                                <input type="file" class="form-control" name="image" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-3 bg-light-section d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary px-3 py-2 btn-sm rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4 py-2 btn-sm rounded-pill fw-semibold shadow-sm">
+                            Save Vehicle <i class="fa-solid fa-save ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: EDIT VEHICLE -->
+    <div class="modal fade" id="editVehicleModal" tabindex="-1" aria-labelledby="editVehicleModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-2xl">
+                <div class="modal-header bg-warning text-white border-0 py-3">
+                    <h5 class="modal-title font-outfit fw-bold" id="editVehicleModalLabel">Edit Vehicle Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="editVehicleForm" enctype="multipart/form-data">
+                    <div class="modal-body p-4">
+                        <div class="row g-3">
+                            <input type="hidden" id="editVehicleId">
+                            
+                            <div class="col-md-8">
+                                <label class="form-label text-sm fw-medium">Vehicle Name</label>
+                                <input type="text" class="form-control" id="editName" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Type</label>
+                                <select class="form-select" id="editType" required>
+                                    <option value="Car">Car</option>
+                                    <option value="Bike">Bike</option>
+                                    <option value="Scooter">Scooter</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Brand</label>
+                                <input type="text" class="form-control" id="editBrand" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Model Year</label>
+                                <input type="text" class="form-control" id="editModel" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Fuel Type</label>
+                                <select class="form-select" id="editFuelType">
+                                    <option value="Petrol">Petrol</option>
+                                    <option value="Diesel">Diesel</option>
+                                    <option value="Electric">Electric</option>
+                                    <option value="Hybrid">Hybrid</option>
+                                </select>
+                            </div>
+                            
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Seating Capacity</label>
+                                <input type="number" class="form-control" id="editSeats" min="1">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Transmission</label>
+                                <select class="form-select" id="editTransmission">
+                                    <option value="Automatic">Automatic</option>
+                                    <option value="Manual">Manual</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label text-sm fw-medium">Status</label>
+                                <select class="form-select" id="editStatus">
+                                    <option value="Available">Available</option>
+                                    <option value="Not Available">Not Available</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label text-sm fw-medium">Approx. Mileage / Range</label>
+                                <input type="text" class="form-control" id="editMileageRange" placeholder="e.g. 20 km/l or 400 km/charge">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-sm fw-medium">Rental Price per Day (&#8377;)</label>
+                                <input type="number" step="0.01" min="1" class="form-control" id="editRentPerDay" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label text-sm fw-medium">Replace Image (Optional)</label>
+                                <input type="file" class="form-control" id="editImage" accept="image/*">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer border-0 p-3 bg-light-section d-flex justify-content-between">
+                        <button type="button" class="btn btn-outline-secondary px-3 py-2 btn-sm rounded-pill" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-warning px-4 py-2 btn-sm rounded-pill fw-semibold text-white">
+                            Update Details <i class="fa-solid fa-pen-to-square ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: RETURN BILL INVOICE -->
+    <div class="modal fade" id="returnBillModal" tabindex="-1" aria-labelledby="returnBillModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-2xl overflow-hidden">
+                <div class="modal-header bg-dark text-white border-0 py-3">
+                    <h5 class="modal-title font-outfit fw-bold" id="returnBillModalLabel">
+                        <i class="fa-solid fa-receipt me-2"></i>Return Bill & Invoice
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4" id="returnInvoiceArea">
+                    <div class="text-center mb-4">
+                        <h4 class="font-outfit fw-bold mb-1">DriveEase Return Receipt</h4>
+                        <span class="text-muted text-xs">Rental Transaction ID: #<span id="retRefId" class="fw-bold"></span></span>
+                    </div>
+
+                    <div class="border-top border-bottom py-3 my-3">
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Customer Name:</span>
+                            <span class="col-7 fw-semibold text-end" id="retCustName"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Vehicle Returned:</span>
+                            <span class="col-7 fw-semibold text-end text-primary" id="retVehicleName"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Daily Rental Rate:</span>
+                            <span class="col-7 fw-semibold text-end" id="retDailyRate"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Rental Duration:</span>
+                            <span class="col-7 fw-semibold text-end" id="retTotalDays"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Pickup Date:</span>
+                            <span class="col-7 fw-semibold text-end" id="retPickupDate"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Return Date:</span>
+                            <span class="col-7 fw-semibold text-end" id="retReturnDate"></span>
+                        </div>
+                    </div>
+
+                    <div class="bg-dark text-white p-3 rounded-3 text-center my-3">
+                        <span class="opacity-75 text-xs d-block">TOTAL SETTLED AMOUNT</span>
+                        <h2 class="fw-extrabold text-white font-outfit mt-1 mb-0">&#8377;<span id="retTotalAmount"></span></h2>
+                    </div>
+
+                    <p class="text-center text-muted text-xs mt-4 mb-0">Closed transaction. Thank you for your business!</p>
+                </div>
+                <div class="modal-footer border-0 p-3 bg-light-section d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary px-3 py-2 btn-sm rounded-pill" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-dark px-3 py-2 btn-sm rounded-pill" onclick="window.print()">
+                        <i class="fa-solid fa-print me-1"></i> Print Invoice
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" id="adminToastContainer" style="z-index: 1080;"></div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Theme JS -->
+    <script>
+        async function checkAdminAuth() {
+            try {
+                const response = await fetch('/api/admin/me');
+                if (!response.ok) {
+                    window.location.href = '/admin-login.html';
+                    return;
+                }
+                const data = await response.json();
+                if (data.user && data.user.fullName) {
+                    const nameEl = document.getElementById('adminDisplayName');
+                    if (nameEl) nameEl.textContent = data.user.fullName;
+                }
+            } catch (_) {
+                window.location.href = '/admin-login.html';
+            }
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', async () => {
+            await fetch('/api/admin/logout', { method: 'POST' });
+            window.location.href = '/admin-login.html';
+        });
+
+        checkAdminAuth();
+
+        // Inline setup for Dark/Light Mode Theme Toggle
+        const themeToggler = document.getElementById('themeToggler');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        // Initial setup based on localStorage
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        themeToggler.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-bs-theme');
+            const target = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-bs-theme', target);
+            localStorage.setItem('theme', target);
+            updateIcon(target);
+            if (typeof loadChartsData === 'function') {
+                loadChartsData();
+            }
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fa-solid fa-sun text-warning fs-5';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-secondary fs-5';
+            }
+        }
+    </script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

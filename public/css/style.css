@@ -1,0 +1,389 @@
+/* ==========================================================================
+   DriveEase Global CSS Design System
+   ========================================================================== */
+
+/* Design Variables */
+:root {
+    --primary: #2563eb;
+    --primary-hover: #1d4ed8;
+    --primary-light: rgba(37, 99, 235, 0.08);
+    
+    --success: #16a34a;
+    --success-light: rgba(22, 163, 74, 0.08);
+    
+    --warning: #ca8a04;
+    --warning-light: rgba(202, 138, 4, 0.08);
+    
+    --info: #0891b2;
+    --info-light: rgba(8, 145, 178, 0.08);
+    
+    --danger: #dc2626;
+    --danger-light: rgba(220, 38, 38, 0.08);
+    
+    --font-outfit: 'Outfit', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+}
+
+/* Light / Default Theme Variables */
+[data-bs-theme="light"] {
+    --bg-color: #f8fafc;
+    --card-bg: #ffffff;
+    --text-color: #1e293b;
+    --border-color: #e2e8f0;
+    --light-section: #f1f5f9;
+    --kpi-bg: #ffffff;
+    --navbar-bg: rgba(255, 255, 255, 0.85);
+}
+
+/* Dark Theme Variables */
+[data-bs-theme="dark"] {
+    --bg-color: #0f172a;
+    --card-bg: #1e293b;
+    --text-color: #f1f5f9;
+    --border-color: #334155;
+    --light-section: #1e293b;
+    --kpi-bg: #1e293b;
+    --navbar-bg: rgba(15, 23, 42, 0.85);
+}
+
+/* Base Styles */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-inter);
+    font-size: 0.95rem;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .font-outfit {
+    font-family: var(--font-outfit);
+}
+
+.tracking-tight {
+    letter-spacing: -0.025em;
+}
+
+/* Glassmorphism Header Navbar */
+.navbar-glass {
+    background-color: var(--navbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Button & Link Styles */
+.btn-primary {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    transition: all 0.2s ease-in-out;
+}
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.btn-icon-mode {
+    background: none;
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.btn-icon-mode:hover {
+    background-color: var(--light-section);
+}
+
+/* Custom Utilities */
+.text-gradient {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-light-section {
+    background-color: var(--light-section) !important;
+    transition: background-color 0.3s ease;
+}
+
+.bg-primary-light { background-color: var(--primary-light) !important; }
+.bg-success-light { background-color: var(--success-light) !important; }
+.bg-warning-light { background-color: var(--warning-light) !important; }
+.bg-info-light { background-color: var(--info-light) !important; }
+.bg-danger-light { background-color: var(--danger-light) !important; }
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.85)), url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1920&q=80') no-repeat center center;
+    background-size: cover;
+    min-height: 80vh;
+    position: relative;
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+/* Floating Elements & Glass Cards */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 16px;
+    color: white;
+}
+
+.float-card {
+    animation: floatAnimation 6s ease-in-out infinite;
+}
+
+@keyframes floatAnimation {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Feature Icons */
+.feature-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    margin-bottom: 1.5rem;
+}
+
+/* Vehicle Cards Styling */
+.card-glow {
+    background-color: var(--card-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, border-color 0.3s ease, background-color 0.3s ease;
+}
+.card-glow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+    border-color: var(--primary) !important;
+}
+
+.vehicle-img-container {
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--light-section);
+    overflow: hidden;
+    position: relative;
+}
+.vehicle-img-container img {
+    max-height: 90%;
+    max-width: 90%;
+    object-fit: contain;
+    transition: transform 0.5s ease;
+}
+.card-glow:hover .vehicle-img-container img {
+    transform: scale(1.08);
+}
+
+.text-xs { font-size: 0.75rem !important; }
+.text-sm { font-size: 0.85rem !important; }
+
+/* Dashboard KPI Card Adjustments */
+.bg-kpi {
+    background-color: var(--kpi-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    transition: all 0.3s ease;
+}
+
+.dashboard-kpi {
+    color: inherit;
+    text-decoration: none;
+}
+.dashboard-kpi:hover,
+.dashboard-kpi:focus-visible {
+    color: inherit;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08) !important;
+}
+.dashboard-kpi:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.kpi-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+/* Form Styling overrides */
+.form-control, .form-select {
+    background-color: var(--card-bg);
+    border-color: var(--border-color);
+    color: var(--text-color);
+}
+.form-control:focus, .form-select:focus {
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 0.25rem var(--primary-light);
+}
+
+/* Custom Table Overrides */
+.table {
+    color: var(--text-color);
+    border-color: var(--border-color);
+}
+.table > :not(caption) > * > * {
+    background-color: transparent !important;
+    color: var(--text-color) !important;
+    border-bottom-color: var(--border-color);
+}
+
+/* Modals Override styling */
+.modal-content {
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+}
+
+/* Custom Animations */
+.placeholder-glow .placeholder {
+    background-color: var(--border-color) !important;
+}
+
+/* ==========================================================================
+   Print Style Sheet Directives (Invoice / Bill Formatting)
+   ========================================================================== */
+@media print {
+
+    /* ---- 1. Hide every page chrome element and inactive modals ---- */
+    body > *:not(.modal.show),
+    nav, footer, .navbar,
+    .hero-section, .modal-header, .modal-footer,
+    .modal-backdrop, button, .btn,
+    #rentForm, .filters-section,
+    .modal:not(.show),
+    .toast-container {
+        display: none !important;
+    }
+
+    /* ---- 2. Reset body & page defaults ---- */
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        box-shadow: none !important;
+    }
+
+    html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Inter', Arial, sans-serif !important;
+        font-size: 13pt !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* ---- 3. Unlock Bootstrap modal constraints for active modal only ---- */
+    .modal.show {
+        position: static !important;
+        display: block !important;
+        overflow: visible !important;
+        background: none !important;
+        padding: 0 !important;
+    }
+
+    .modal-dialog {
+        position: static !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        transform: none !important;
+    }
+
+    .modal-content {
+        position: static !important;
+        border: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        width: 100% !important;
+        box-shadow: none !important;
+    }
+
+    /* ---- 4. Invoice print area — full page, all content visible ---- */
+    #invoicePrintArea,
+    #returnInvoiceArea {
+        display: block !important;
+        position: static !important;
+        width: 100% !important;
+        max-width: 600px;
+        margin: 20px auto !important;
+        padding: 24px !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 8px !important;
+        page-break-inside: avoid;
+    }
+
+    /* ---- 5. Force all text black & backgrounds legible ---- */
+    #invoicePrintArea *,
+    #returnInvoiceArea * {
+        color: #000000 !important;
+        background-color: transparent !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    /* Tinted totals section */
+    #invoicePrintArea .bg-light-section,
+    #returnInvoiceArea .bg-dark,
+    #invoicePrintArea [class*="bg-"],
+    #returnInvoiceArea [class*="bg-"] {
+        background-color: #f1f5f9 !important;
+        border-radius: 6px !important;
+        padding: 12px !important;
+    }
+
+    /* Total amount text stays readable */
+    #invoicePrintArea h2,
+    #returnInvoiceArea h2 {
+        color: #1e293b !important;
+        font-size: 22pt !important;
+    }
+
+    /* Brand / heading */
+    #invoicePrintArea h4,
+    #returnInvoiceArea h4 {
+        font-size: 16pt !important;
+        color: #1e293b !important;
+    }
+
+    /* Divider lines */
+    #invoicePrintArea .border-top,
+    #invoicePrintArea .border-bottom,
+    #returnInvoiceArea .border-top,
+    #returnInvoiceArea .border-bottom {
+        border-color: #cbd5e1 !important;
+    }
+
+    /* Icon area */
+    #invoicePrintArea .rounded-circle,
+    #returnInvoiceArea .rounded-circle {
+        background-color: #dcfce7 !important;
+        color: #16a34a !important;
+    }
+
+    /* Page setup */
+    @page {
+        margin: 15mm;
+        size: A4 portrait;
+    }
+}
+

@@ -1,0 +1,20 @@
+{
+  "name": "vehicle-rental-website",
+  "version": "1.0.0",
+  "description": "A modern, responsive Vehicle Rental System website with Node.js, Express, SQLite, and Bootstrap 5",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "multer": "^1.4.5-lts.1",
+    "nodemailer": "^10.6.6",
+    "qrcode": "^1.5.4",
+    "sqlite3": "^5.1.7",
+    "stripe": "^23.3.0"
+  }
+}

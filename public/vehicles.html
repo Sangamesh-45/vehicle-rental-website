@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Fleet | DriveEase</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Custom Style Sheet -->
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header Navigation Bar -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-glass">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <i class="fa-solid fa-car-side text-primary me-2 fs-3"></i>
+                <span class="fw-bold tracking-tight">Drive<span class="text-primary">Ease</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarText" aria-controls="navbarText" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarText">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="vehicles.html">Available Vehicles</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#lookupModal">My Bookings</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <a href="admin-login.html" class="btn btn-outline-primary btn-sm px-3 rounded-pill fw-medium">
+                        <i class="fa-solid fa-gauge me-1"></i> Admin Dashboard
+                    </a>
+                    <!-- Dark Mode Toggle Button -->
+                    <button class="btn btn-icon-mode" id="themeToggler" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon text-secondary fs-5" id="themeIcon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Title Header -->
+    <div class="bg-light-section py-5">
+        <div class="container text-center">
+            <h1 class="font-outfit fw-bold display-4 mb-2">Our Premium Fleet</h1>
+            <p class="text-muted lead">Choose from our wide selection of fully insured available vehicles</p>
+        </div>
+    </div>
+
+    <!-- Main Content Container -->
+    <div class="container py-5">
+        <div id="checkoutFeedback" class="alert d-none mb-4" role="status" aria-live="polite"></div>
+        <div class="row g-4">
+            
+            <!-- Filters Sidebar / Panel -->
+            <div class="col-lg-3">
+                <div class="card border-0 shadow-sm p-4 rounded-4 sticky-lg-top" style="top: 90px; z-index: 10;">
+                    <h5 class="fw-bold font-outfit mb-3">Filter Options</h5>
+                    
+                    <!-- Search Input -->
+                    <div class="mb-4">
+                        <label class="form-label text-sm fw-medium">Search Keyword</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-end-0 text-muted"><i class="fa-solid fa-magnifying-glass"></i></span>
+                            <input type="text" class="form-control border-start-0" id="searchFilter" placeholder="Brand, Model, Name...">
+                        </div>
+                    </div>
+
+                    <!-- Category Filter Tabs -->
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-medium">Vehicle Class</label>
+                        <select class="form-select" id="typeFilter">
+                            <option value="">All Categories</option>
+                            <option value="Car">Cars</option>
+                            <option value="Bike">Bikes</option>
+                            <option value="Scooter">Scooters</option>
+                        </select>
+                    </div>
+
+                    <div id="classDependentFilters" class="d-none">
+                        <!-- Fuel Type Filter -->
+                        <div class="mb-3">
+                            <label class="form-label text-sm fw-medium">Fuel Type</label>
+                            <select class="form-select" id="fuelFilter">
+                                <option value="">All Fuel Types</option>
+                                <option value="Petrol">Petrol</option>
+                                <option value="Electric">Electric</option>
+                                <option value="Hybrid">Hybrid</option>
+                                <option value="Diesel">Diesel</option>
+                            </select>
+                        </div>
+
+                        <!-- Transmission Filter -->
+                        <div class="mb-3">
+                            <label class="form-label text-sm fw-medium">Transmission</label>
+                            <select class="form-select" id="transmissionFilter">
+                                <option value="">All Transmissions</option>
+                                <option value="Automatic">Automatic</option>
+                                <option value="Manual">Manual</option>
+                            </select>
+                        </div>
+
+                        <!-- Sort -->
+                        <div class="mb-3">
+                            <label class="form-label text-sm fw-medium">Sort By Price</label>
+                            <select class="form-select" id="sortFilter">
+                                <option value="">Default Order</option>
+                                <option value="low-high">Rent: Low to High</option>
+                                <option value="high-low">Rent: High to Low</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Availability Toggle -->
+                    <div class="form-check form-switch mb-4">
+                        <input class="form-check-input" type="checkbox" id="showUnavailableToggle">
+                        <label class="form-check-label text-sm" for="showUnavailableToggle">Include currently rented</label>
+                    </div>
+
+                    <button class="btn btn-outline-danger w-100 py-2.5 rounded-pill btn-sm fw-semibold" id="resetFilters">
+                        <i class="fa-solid fa-rotate-left me-1"></i> Reset Filters
+                    </button>
+                </div>
+            </div>
+
+            <!-- Vehicles Cards Fleet List Grid -->
+            <div class="col-lg-9">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="text-muted" id="fleetCount">Loading vehicles...</span>
+                </div>
+                
+                <div class="row g-4" id="fleetContainer">
+                    <!-- Dynamic Fleet Cards Populated Here by app.js -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Vehicle Details Modal -->
+    <div class="modal fade" id="vehicleDetailsModal" tabindex="-1" aria-labelledby="vehicleDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-lg">
+                <div class="modal-header bg-primary text-white border-0">
+                    <h5 class="modal-title font-outfit fw-bold" id="vehicleDetailsModalLabel">
+                        <span id="vehicleDetailsName">Vehicle details</span>
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-md-5 text-center">
+                            <img src="" id="vehicleDetailsImage" alt="" class="img-fluid rounded-3 bg-light-section p-3" style="max-height: 260px; object-fit: contain;">
+                        </div>
+                        <div class="col-md-7">
+                            <h6 class="font-outfit fw-bold mb-3">Vehicle specifications</h6>
+                            <div class="row g-2" id="vehicleDetailsList"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Rental Modal Form -->
+    <div class="modal fade" id="rentModal" tabindex="-1" aria-labelledby="rentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 overflow-hidden shadow-2xl">
+                
+                <!-- Modal Header -->
+                <div class="modal-header bg-primary text-white border-0 py-3">
+                    <h5 class="modal-title font-outfit fw-bold" id="rentModalLabel">Rent Vehicle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                
+                <!-- Modal Body -->
+                <form id="rentForm">
+                    <div class="modal-body p-4">
+                        <div id="bookingFields">
+                        <div class="row g-4">
+                            <!-- Left: Vehicle Summary Card -->
+                            <div class="col-md-5">
+                                <div class="card h-100 border-0 bg-light-section p-3 rounded-3 text-center">
+                                    <img src="" id="modalVehicleImage" alt="Vehicle" class="img-fluid rounded-3 mb-3 shadow-sm" style="max-height: 150px; object-fit: contain;">
+                                    <span class="badge bg-primary-light text-primary rounded-pill px-3 py-1 text-xs mb-2 d-inline-block" id="modalVehicleType"></span>
+                                    <h4 class="font-outfit fw-bold mb-1" id="modalVehicleName"></h4>
+                                    <p class="text-muted small mb-3" id="modalVehicleSpecs"></p>
+                                    <div class="border-top pt-3">
+                                        <span class="text-muted text-xs d-block">Price Per Day</span>
+                                        <h3 class="fw-bold text-primary font-outfit mb-0">&#8377;<span id="modalVehiclePrice"></span></h3>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Right: Form Fields -->
+                            <div class="col-md-7">
+                                <h5 class="fw-bold mb-3 font-outfit"><i class="fa-solid fa-circle-info text-primary me-1"></i> Customer & Rental Dates</h5>
+                                
+                                <input type="hidden" id="modalVehicleId">
+                                
+                                <div class="mb-3">
+                                    <label class="form-label text-sm fw-medium">Full Name</label>
+                                    <input type="text" class="form-control" id="custName" placeholder="Enter full name" required>
+                                </div>
+                                <div class="row g-3 mb-3">
+                                    <div class="col-sm-6">
+                                        <label class="form-label text-sm fw-medium">Mobile Number</label>
+                                        <input type="tel" class="form-control" id="custPhone" placeholder="10-digit mobile number" autocomplete="tel" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label text-sm fw-medium">Email Address</label>
+                                        <input type="email" class="form-control" id="custEmail" placeholder="Email" required>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-sm-6">
+                                        <label class="form-label text-sm fw-medium">Pickup Date</label>
+                                        <input type="date" class="form-control" id="rentPickup" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label text-sm fw-medium">Return Date</label>
+                                        <input type="date" class="form-control" id="rentReturn" required>
+                                    </div>
+                                </div>
+                                
+                                <!-- Real-time Calculation Panel -->
+                                <div class="bg-primary-light text-primary p-3 rounded-3 d-flex justify-content-between align-items-center mb-3">
+                                    <div>
+                                        <span class="text-xs d-block opacity-75">Rental Period</span>
+                                        <span class="fw-bold" id="calcDaysDisplay">0 days</span>
+                                    </div>
+                                    <div class="text-end">
+                                        <span class="text-xs d-block opacity-75">Estimated Total Amount</span>
+                                        <h4 class="fw-bold font-outfit mb-0" id="calcAmountDisplay">&#8377;0.00</h4>
+                                    </div>
+                                </div>
+
+                                <section class="mb-3" aria-labelledby="paymentMethodHeading">
+                                    <h6 class="fw-bold mb-2" id="paymentMethodHeading">Select Payment Method</h6>
+                                    <div class="row g-2">
+                                        <div class="col-sm-6">
+                                            <label class="border rounded-3 p-3 w-100 h-100 d-flex gap-2 align-items-start" for="paymentMethodCard">
+                                                <input class="form-check-input mt-1" type="radio" name="paymentMethod" id="paymentMethodCard" value="card" checked>
+                                                <span>
+                                                    <strong class="d-block">Credit / Debit Card (Stripe)</strong>
+                                                    <small class="text-muted">Secure hosted checkout</small>
+                                                </span>
+                                            </label>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label class="border rounded-3 p-3 w-100 h-100 d-flex gap-2 align-items-start" for="paymentMethodUpi">
+                                                <input class="form-check-input mt-1" type="radio" name="paymentMethod" id="paymentMethodUpi" value="upi">
+                                                <span>
+                                                    <strong class="d-block">UPI (GPay, PhonePe, Paytm, BHIM)</strong>
+                                                    <small class="text-muted">Interactive sandbox simulation only</small>
+                                                </span>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <section id="upiPaymentPanel" class="d-none border rounded-3 p-3 mb-3" aria-label="UPI sandbox payment">
+                                    <div class="alert alert-warning small py-2 mb-3">
+                                        Demo only: this QR is not a real UPI payment request and no money will be collected.
+                                    </div>
+                                    <div class="d-flex flex-wrap gap-2 mb-3" role="group" aria-label="Choose a UPI app">
+                                        <button type="button" class="btn btn-outline-primary btn-sm upi-app-button active" data-upi-app="Google Pay" aria-pressed="true">Google Pay</button>
+                                        <button type="button" class="btn btn-outline-primary btn-sm upi-app-button" data-upi-app="PhonePe" aria-pressed="false">PhonePe</button>
+                                        <button type="button" class="btn btn-outline-primary btn-sm upi-app-button" data-upi-app="Paytm" aria-pressed="false">Paytm</button>
+                                        <button type="button" class="btn btn-outline-primary btn-sm upi-app-button" data-upi-app="BHIM" aria-pressed="false">BHIM</button>
+                                        <button type="button" class="btn btn-outline-secondary btn-sm upi-app-button" data-upi-app="UPI ID" aria-pressed="false">Enter UPI ID</button>
+                                    </div>
+                                    <div class="row g-3 align-items-center">
+                                        <div class="col-sm-5 text-center">
+                                            <img id="upiQrImage" class="img-fluid d-none" width="200" height="200" alt="DriveEase UPI simulation QR code">
+                                            <div id="upiQrPlaceholder" class="small text-muted py-4">Choose dates to generate a demo QR.</div>
+                                            <div id="upiQrError" class="small text-danger d-none" role="alert"></div>
+                                        </div>
+                                        <div class="col-sm-7">
+                                            <label class="form-label fw-medium" for="upiIdInput">Your UPI ID</label>
+                                            <input type="text" class="form-control" id="upiIdInput" placeholder="username@upi or number@ybl" autocomplete="off" disabled>
+                                            <div class="form-text">Used only to label this local simulation; it is not contacted or stored.</div>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <p class="small text-muted mb-3" id="cardPaymentHint"><i class="fa-solid fa-lock me-1"></i> You’ll be redirected to Stripe’s secure hosted checkout to pay.</p>
+                                <div class="alert alert-danger d-none mb-0 py-2 small" id="rentErrorAlert" role="alert"></div>
+                            </div>
+                        </div>
+                        </div>
+                        <section id="upiAwaitingPanel" class="d-none text-center py-4" aria-live="polite">
+                            <span class="spinner-border text-primary mb-3" role="status" aria-hidden="true"></span>
+                            <h4 class="fw-bold">Awaiting UPI Approval</h4>
+                            <p class="text-muted mb-2">Approve the simulated request in your selected UPI app.</p>
+                            <p class="mb-1">Amount: <strong id="upiApprovalAmount">&#8377;0.00</strong></p>
+                            <p class="mb-1">Demo transaction reference: <strong id="upiTransactionReference"></strong></p>
+                            <p class="fs-4 fw-bold text-primary" id="upiCountdown">02:00</p>
+                            <p class="small text-muted" id="upiApprovalStatus">This sandbox will auto-approve in 4 seconds for demo purposes.</p>
+                            <div class="d-flex justify-content-center gap-2 mt-3">
+                                <button type="button" class="btn btn-primary" id="upiApproveButton">Approve in your UPI app</button>
+                                <button type="button" class="btn btn-outline-secondary" id="upiCancelButton">Cancel simulation</button>
+                            </div>
+                        </section>
+                    </div>
+                    
+                    <!-- Modal Footer -->
+                    <div class="modal-footer border-0 p-3 bg-light-section d-flex justify-content-between" id="bookingFormFooter">
+                        <button type="button" class="btn btn-outline-secondary px-4 py-2 rounded-pill fw-medium btn-sm" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" class="btn btn-primary px-4 py-2 rounded-pill fw-medium btn-sm" id="confirmBookingBtn">
+                            Confirm &amp; Pay <i class="fa-solid fa-credit-card ms-1"></i>
+                        </button>
+                    </div>
+                </form>
+                
+            </div>
+        </div>
+    </div>
+
+    <!-- Booking Confirmation Dialog (Receipt Invoice) -->
+    <div class="modal fade" id="invoiceModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="invoiceModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 rounded-4 shadow-2xl overflow-hidden">
+                <div class="modal-header bg-success text-white border-0 py-3">
+                    <h5 class="modal-title font-outfit fw-bold" id="invoiceModalLabel">
+                        <i class="fa-solid fa-circle-check me-2"></i>Booking Confirmed!
+                    </h5>
+                </div>
+                <div class="modal-body p-4" id="invoicePrintArea">
+                    <div class="text-center mb-4">
+                        <div class="success-ring mb-3 mx-auto bg-success-light text-success rounded-circle d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
+                            <i class="fa-solid fa-receipt fs-2"></i>
+                        </div>
+                        <h4 class="font-outfit fw-bold mb-1">DriveEase Booking</h4>
+                        <span class="text-muted text-xs">Booking Reference ID: #<span id="invRefId" class="fw-bold"></span></span>
+                    </div>
+
+                    <div class="border-top border-bottom py-3 my-3">
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Customer Name:</span>
+                            <span class="col-7 fw-semibold text-end" id="invCustName"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Email:</span>
+                            <span class="col-7 fw-semibold text-end text-truncate" id="invCustEmail"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Vehicle Model:</span>
+                            <span class="col-7 fw-semibold text-end text-primary" id="invVehicleName"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Vehicle Number / ID:</span>
+                            <span class="col-7 fw-semibold text-end" id="invVehicleId"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Daily Rate:</span>
+                            <span class="col-7 fw-semibold text-end" id="invDailyRate"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Pickup Date:</span>
+                            <span class="col-7 fw-semibold text-end" id="invPickupDate"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Return Date:</span>
+                            <span class="col-7 fw-semibold text-end" id="invReturnDate"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Rental Days:</span>
+                            <span class="col-7 fw-semibold text-end" id="invTotalDays"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Payment Status:</span>
+                            <span class="col-7 fw-semibold text-end" id="invPaymentStatus"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Payment Method:</span>
+                            <span class="col-7 fw-semibold text-end" id="invPaymentMethod"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Stripe Session ID:</span>
+                            <span class="col-7 fw-semibold text-end text-break" id="invSessionId"></span>
+                        </div>
+                        <div class="row text-sm mb-2">
+                            <span class="col-5 text-muted">Payment Reference:</span>
+                            <span class="col-7 fw-semibold text-end text-break" id="invPaymentId"></span>
+                        </div>
+                    </div>
+
+                    <div class="bg-light-section p-3 rounded-3 text-center my-3">
+                        <span class="text-muted text-xs d-block" id="invTotalLabel">TOTAL AMOUNT</span>
+                        <h2 class="fw-extrabold text-success font-outfit mt-1 mb-0">&#8377;<span id="invTotalAmount"></span></h2>
+                    </div>
+
+                    <p class="text-center text-muted text-xs mt-4 mb-0">Thank you for driving with DriveEase. Have a safe journey!</p>
+                </div>
+                <div class="modal-footer border-0 p-3 bg-light-section d-flex justify-content-between">
+                    <button type="button" class="btn btn-outline-secondary px-3 py-2 btn-sm rounded-pill fw-medium" data-bs-dismiss="modal">Close</button>
+                    <div class="d-flex gap-2">
+                        <button type="button" class="btn btn-outline-primary px-3 py-2 btn-sm rounded-pill fw-medium" onclick="window.print()">
+                            <i class="fa-solid fa-print me-1"></i> Print Invoice
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- My Bookings Lookup Modal -->
+    <div class="modal fade" id="lookupModal" tabindex="-1" aria-labelledby="lookupModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content border-0 rounded-4 shadow-2xl overflow-hidden">
+                <div class="modal-header bg-primary text-white border-0 py-3">
+                    <h5 class="modal-title font-outfit fw-bold" id="lookupModalLabel">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>Track My Bookings
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="lookupForm" class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label class="form-label text-sm fw-medium">Email Address</label>
+                            <input type="email" class="form-control" id="lookupEmail" placeholder="Enter booking email" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-sm fw-medium">Booking ID (Optional)</label>
+                            <input type="text" class="form-control" id="lookupBookingId" placeholder="e.g. 5">
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button type="submit" class="btn btn-primary w-100" id="lookupBtn">Search</button>
+                        </div>
+                    </form>
+                    <div id="lookupAlert" class="alert alert-danger d-none py-2 small"></div>
+                    <div id="lookupResults">
+                        <p class="text-muted text-center small mb-0">Enter your email address to view your rental status and reprint invoices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5 pb-3">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4 col-md-6">
+                    <a class="navbar-brand d-flex align-items-center text-white mb-3" href="index.html">
+                        <i class="fa-solid fa-car-side text-primary me-2 fs-3"></i>
+                        <span class="fw-bold tracking-tight">Drive<span class="text-primary">Ease</span></span>
+                    </a>
+                    <p class="text-muted small">Leading vehicle rental service dedicated to providing top quality vehicles with zero paper hassles and premium support.</p>
+                    <p class="text-muted small mb-1"><i class="fa-solid fa-location-dot text-primary me-1"></i> <span class="site-address">42, 100 Feet Road, Indiranagar, Bengaluru, Karnataka 560038</span></p>
+                    <p class="text-muted small mb-2">
+                        <a href="tel:+917996986614" class="text-decoration-none text-muted me-3 site-phone-link"><i class="fa-solid fa-phone text-primary me-1"></i> +91 79969 86614</a>
+                        <a href="mailto:sangameshneradagi@gmail.com" class="text-decoration-none text-muted site-email-link"><i class="fa-solid fa-envelope text-primary me-1"></i> sangameshneradagi@gmail.com</a>
+                    </p>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h6 class="fw-bold mb-3 font-outfit">Quick Links</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2"><a href="index.html" class="text-decoration-none text-muted">Home</a></li>
+                        <li class="mb-2"><a href="vehicles.html" class="text-decoration-none text-muted">Available Fleet</a></li>
+                        <li class="mb-2"><a href="index.html#about" class="text-decoration-none text-muted">About Us</a></li>
+                        <li class="mb-2"><a href="index.html#contact" class="text-decoration-none text-muted">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 font-outfit">Operating Hours</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li class="mb-2 d-flex justify-content-between"><span>Mon - Fri:</span><span>8:00 AM - 9:00 PM</span></li>
+                        <li class="mb-2 d-flex justify-content-between"><span>Saturday:</span><span>9:00 AM - 6:00 PM</span></li>
+                        <li class="mb-2 d-flex justify-content-between"><span>Sunday:</span><span>10:00 AM - 4:00 PM</span></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <h6 class="fw-bold mb-3 font-outfit">Newsletter</h6>
+                    <p class="text-muted small">Subscribe to get vehicle updates and coupon codes.</p>
+                    <form class="newsletter-form">
+                        <div class="input-group input-group-sm">
+                            <input type="email" class="form-control bg-dark border-secondary text-white newsletter-email" placeholder="Email Address" required>
+                            <button class="btn btn-primary" type="submit" aria-label="Subscribe"><i class="fa-solid fa-paper-plane"></i></button>
+                        </div>
+                        <div class="newsletter-feedback small mt-2"></div>
+                    </form>
+                </div>
+            </div>
+            <hr class="opacity-10 my-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between text-muted small">
+                <p class="mb-0">&copy; 2026 DriveEase Inc. All rights reserved.</p>
+                <div class="d-flex gap-3">
+                    <a href="#privacy" class="text-decoration-none text-muted legal-link" data-legal="privacy">Privacy Policy</a>
+                    <a href="#terms" class="text-decoration-none text-muted legal-link" data-legal="terms">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom Theme JS -->
+    <script>
+        // Inline setup for Dark/Light Mode Theme Toggle
+        const themeToggler = document.getElementById('themeToggler');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        // Initial setup based on localStorage
+        const currentTheme = localStorage.getItem('theme') || 'light';
+        document.documentElement.setAttribute('data-bs-theme', currentTheme);
+        updateIcon(currentTheme);
+
+        themeToggler.addEventListener('click', () => {
+            const current = document.documentElement.getAttribute('data-bs-theme');
+            const target = current === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-bs-theme', target);
+            localStorage.setItem('theme', target);
+            updateIcon(target);
+        });
+
+        function updateIcon(theme) {
+            if (theme === 'dark') {
+                themeIcon.className = 'fa-solid fa-sun text-warning fs-5';
+            } else {
+                themeIcon.className = 'fa-solid fa-moon text-secondary fs-5';
+            }
+        }
+    </script>
+    <script src="js/app.js?v=upi-simulation-flow"></script>
+</body>
+</html>
